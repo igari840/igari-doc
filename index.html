@@ -362,8 +362,10 @@ function register() {
     "SUMMARY:"+escapeICS(title),
     "DESCRIPTION:"+escapeICS(
       memo+" "+date+" "+time+
-      "\n前日の16時（午後4時）にお知らせ致します。"+
-      "\n個人用のお知らせです。医院への予約ではありません。"
+    "\n画面下の「カレンダーに追加」を押し、"+
+　　"\n「予定表」などから１つを選択して「完了」を押してください。"+
+　　"\n来院予定日の前日16時（午後4時）にお知らせいたします。"+
+　　"\n個人用のお知らせです。医院への予約ではありません。"
     ),
     "BEGIN:VALARM",
     "TRIGGER:-PT"+seconds+"S",
