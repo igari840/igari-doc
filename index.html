@@ -230,7 +230,11 @@ small {
   </small>
 </div>
 
-
+<label for="category">✨ 予定の種類</label>
+<select id="category" onchange="changeCategory()">
+  <option value="clinic">いがり歯科・矯正歯科クリニック</option>
+  <option value="adventure">ホワイトきらきらランド冒険者</option>
+</select>
 <label for="date">① 日付</label>
 <input type="date" id="date">
 
@@ -300,6 +304,29 @@ small {
 </main>
 
 <script>
+  const clinicOptions =
+  document.getElementById("choice").innerHTML;
+
+function changeCategory() {
+  const category = document.getElementById("category").value;
+  const choice = document.getElementById("choice");
+  const memo = document.getElementById("memo");
+
+  if (category === "adventure") {
+    choice.innerHTML = `
+      <option>旅行</option>
+      <option>買い物</option>
+      <option>約束</option>
+      <option>仕事</option>
+      <option>趣味</option>
+      <option value="">その他（自由記入）</option>
+    `;
+  } else {
+    choice.innerHTML = clinicOptions;
+  }
+
+  memo.value = choice.value;
+}
 function escapeICS(s) {
   return s.replace(/\\/g,"\\\\")
     .replace(/\r?\n/g,"\\n")
@@ -316,8 +343,10 @@ function formatDate(d) {
 function register() {
   const date = document.getElementById("date").value;
   const time = document.getElementById("time").value;
-  const memo = document.getElementById("memo").value.trim()
-    || "診療予約日";
+ const memo = document.getElementById("memo").value.trim()
+  || (document.getElementById("category").value === "adventure"
+    ? "個人的な予定"
+    : "診療予約日");
 
   if (!date || !time) {
     alert("日付と時間をご入力してください。");
@@ -341,8 +370,13 @@ function register() {
     (start.getTime()-alarm.getTime())/1000
   );
 
-  const title =
-    "いがり歯科・矯正歯科クリニック "+memo+" "+time;
+ const category = document.getElementById("category").value;
+
+const title =
+  (category === "adventure"
+    ? "ホワイトきらきらランド冒険者"
+    : "いがり歯科・矯正歯科クリニック")
+  + " " + memo + " " + time;
 
   const ics = [
     "BEGIN:VCALENDAR",
@@ -358,8 +392,10 @@ function register() {
     "DESCRIPTION:"+escapeICS(
       memo+" "+date+" "+time+
     "\n画面下の「カレンダーに追加」を押し「予定表」などから１つを選択して「完了」を押してください。"+
-　　"\n来院予定日の前日16時（午後4時）にお知らせ用で、設定登録では医院予約できません。"+
-　　"\nその他：は個人用として色分け使用できます。"
+　　"\n予定日の前日16時（午後4時）にお知らせいたします。"+
+(category === "adventure"
+  ? "\n未来の笑顔への大冒険！"
+  : "\nこの登録では医院への予約・変更はできません。")
     ),
     "BEGIN:VALARM",
     "TRIGGER:-PT"+seconds+"S",
