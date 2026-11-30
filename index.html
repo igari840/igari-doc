@@ -141,7 +141,69 @@ button {
 small {
   color: #555555;
 }
+/* タイトルの金色の星 */
+h1::before,
+h1::after {
+  content: "✦";
+  display: inline-block;
+  color: #D4B66E;
+  font-size: 18px;
+  margin: 0 6px;
+  animation: magicStar 3s ease-in-out infinite;
+}
 
+h1::after {
+  animation-delay: 1.5s;
+}
+
+@keyframes magicStar {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+    text-shadow: 0 0 8px #FFD700;
+  }
+}
+
+/* 魔法ボタンの白金色の光 */
+button[onclick="register()"] {
+  position: relative;
+  overflow: hidden;
+}
+
+button[onclick="register()"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 250, 220, 0.85),
+    transparent
+  );
+  transform: skewX(-25deg);
+  animation: magicLight 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes magicLight {
+  0%, 20% { left: -80%; }
+  65%, 100% { left: 150%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  h1::before,
+  h1::after,
+  button[onclick="register()"]::after {
+    animation: none;
+  }
+}
 </style>
 </head>
 <body>
