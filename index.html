@@ -247,6 +247,19 @@ small {
 input, select, textarea { padding: 22px 18px; font-size: 22px; }
 button { padding: 24px 18px; font-size: 21px; }
 
+/* 予約・予定案内の種類：長い選択肢をスマホの枠内に収める */
+#category {
+  font-size: clamp(13px, 3.9vw, 17px) !important;
+  padding: 14px 8px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 420px) {
+  body { padding-left: 8px; padding-right: 8px; }
+  main { padding-left: 16px; padding-right: 16px; }
+}
+
 @media (max-width: 520px) {
   body { padding-top: 84px; }
   body::before, body::after { height: 96px; }
@@ -564,4 +577,5 @@ const title =
 </script>
 </body>
 </html>
+
 
