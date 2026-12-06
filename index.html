@@ -5,175 +5,213 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Igari DOC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
-* { box-sizing: border-box; }
-body {
-  font-family: sans-serif;
-  background: #edf4fc;
-  color: #174d85;
-  margin: 0;
-  padding: 12px;
-  font-size: 18px;
+/* ===== ホワイトきらきらランド：水色・金・プレミアムグリーン ===== */
+:root {
+  --sky: #eaf7ff;
+  --sky2: #c9e8fa;
+  --sky3: #b8dff5;
+  --blue: #245680;
+  --gold: #d4b66e;
+  --gold-light: #f3e3b3;
+  --green: #176653;
+  --green-light: #e6f4ee;
 }
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 96px 12px 40px;
+  font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--blue);
+  background: linear-gradient(135deg, var(--sky), var(--sky2));
+  background-attachment: fixed;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* 魔法のカーテン（ページ上部でふんわりなびく） */
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  width: 52%;
+  height: 120px;
+  z-index: 10;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg,
+      rgba(255,255,255,.95) 0 18px,
+      rgba(214,237,252,.95) 18px 30px,
+      rgba(255,255,255,.95) 30px 44px);
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 6px 16px rgba(36, 86, 128, .12);
+  transform-origin: top center;
+}
+body::before {
+  left: -2%;
+  border-radius: 0 0 70% 0 / 0 0 100% 0;
+  animation: curtainL 6s ease-in-out infinite;
+}
+body::after {
+  right: -2%;
+  border-radius: 0 0 0 70% / 0 0 0 100%;
+  animation: curtainR 6s ease-in-out infinite;
+}
+@keyframes curtainL {
+  0%, 100% { transform: skewX(0deg) scaleY(1); }
+  50% { transform: skewX(4deg) scaleY(1.05); }
+}
+@keyframes curtainR {
+  0%, 100% { transform: skewX(0deg) scaleY(1); }
+  50% { transform: skewX(-4deg) scaleY(1.05); }
+}
+
 main {
+  position: relative;
   max-width: 480px;
   margin: auto;
-  background: white;
-  padding: 20px;
-  border-radius: 16px;
+  background: #ffffff;
+  padding: 36px 22px 28px;
+  border: 2px solid var(--gold);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px var(--sky3);
 }
-h1 {
-  text-align: center;
-  font-size: 32px;
-}
-h2 {
-  text-align: center;
-  font-size: 24px;
-}
-h3 {
-  text-align: center;
-  font-size: 18px;
-}
-label {
-  display: block;
-  margin-top: 20px;
-  font-weight: bold;
-}
-input, select, button {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 20px;
-  margin-top: 8px;
-  font-size: 22px;
-  border: 1px solid #aaa;
-  border-radius: 10px;
-}
-input[type="date"],
-input[type="time"] {
-  width: 85%;
-}
-button {
-  background: #174d85;
-  color: white;
-  border: none;
-  font-weight: bold;
-  cursor: pointer;
-}
-.warning {
-  border: 2px solid #b52828;
-  color: #b52828;
-  padding: 14px;
-  border-radius: 10px;
-  font-weight: bold;
-  text-align: center;
-}
-.notice {
-  background: #edf4fc;
-  padding: 16px;
-  margin-top: 20px;
-  border-radius: 12px;
-  text-align: center;
-  font-weight: bold;
-}
-.guide {
-  background: #fff8df;
-  color: #333;
-  padding: 16px;
-  border-radius: 10px;
-  margin-top: 16px;
-  line-height: 1.8;
-}
-small {
-  color: #555;
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-body {
-  background: linear-gradient(135deg, #EAF7FF, #C9E8FA);
-  color: #245680;
-}
-
-main {
-  background: #FFFFFF;
-  border: 2px solid #D4B66E;
-  border-radius: 20px;
-  box-shadow: 0 5px 20px #B8DFF5;
+/* 金の細い内枠 */
+main::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(212,182,110,.45);
+  border-radius: 18px;
+  pointer-events: none;
 }
 
 h1, h2, h3 {
-  color: #245680;
+  text-align: center;
+  color: var(--blue);
+}
+h1 {
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.6;
+  margin: 0 0 8px;
+}
+h2 {
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.7;
+}
+h3 {
+  font-size: 16px;
+  letter-spacing: .12em;
+  color: var(--green);
+  margin: 0 0 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--gold);
 }
 
-.warning {
-  background: #F5FBFF;
-  color: #245680;
-  border: 1px solid #D4B66E;
-  border-radius: 15px;
-  padding: 16px;
-  line-height: 1.8;
-  font-weight: normal;
-}
-
-.warning strong {
-  color: #245680;
-  font-weight: bold;
-}
-
-label {
-  color: #245680;
-}
-
-input, select, textarea {
-  background: #FFFFFF;
-  border: 1px solid #B8DFF5;
-  border-radius: 10px;
-}
-
-button {
-  background: linear-gradient(135deg, #D6EDFC, #B8DFF5);
-  color: #245680;
-  border: 2px solid #D4B66E;
-  border-radius: 15px;
-  font-weight: bold;
-}
-
-small {
-  color: #555555;
-}
 /* タイトルの金色の星 */
 h1::before,
 h1::after {
   content: "✦";
   display: inline-block;
-  color: #D4B66E;
+  color: var(--gold);
   font-size: 18px;
   margin: 0 6px;
   animation: magicStar 3s ease-in-out infinite;
 }
-
-h1::after {
-  animation-delay: 1.5s;
-}
-
+h1::after { animation-delay: 1.5s; }
 @keyframes magicStar {
-  0%, 100% {
-    opacity: 0.4;
-    transform: scale(0.85);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.15);
-    text-shadow: 0 0 8px #FFD700;
-  }
+  0%, 100% { opacity: .4; transform: scale(.85); }
+  50% { opacity: 1; transform: scale(1.15); text-shadow: 0 0 8px #ffd700; }
 }
 
-/* 魔法ボタンの白金色の光 */
+.warning {
+  background: linear-gradient(180deg, #f5fbff, #ffffff);
+  color: var(--blue);
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  padding: 18px 14px;
+  line-height: 1.9;
+  text-align: center;
+  font-weight: normal;
+}
+.warning strong { color: var(--blue); font-weight: bold; }
+
+label {
+  display: block;
+  margin-top: 24px;
+  font-weight: bold;
+  color: var(--green);
+}
+
+input, select, textarea, button {
+  width: 100%;
+  padding: 18px;
+  margin-top: 8px;
+  font-size: 20px;
+  font-family: inherit;
+  border-radius: 12px;
+}
+input, select, textarea {
+  background: #ffffff;
+  color: var(--blue);
+  border: 1px solid var(--sky3);
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+input[type="date"],
+input[type="time"] {
+  width: 85%;
+}
+
+.notice {
+  background: var(--green-light);
+  color: var(--green);
+  border: 1px solid rgba(23,102,83,.25);
+  padding: 16px;
+  margin-top: 22px;
+  border-radius: 14px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.guide {
+  background: #fff8df;
+  color: #333;
+  padding: 16px;
+  border-radius: 12px;
+  margin-top: 16px;
+  line-height: 1.8;
+}
+
+/* 魔法ボタン：水色に金の縁、白金の光が流れる */
+button {
+  margin-top: 22px;
+  background: linear-gradient(135deg, #d6edfc, var(--sky3));
+  color: var(--blue);
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  font-weight: bold;
+  line-height: 1.7;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(36, 86, 128, .15);
+}
 button[onclick="register()"] {
   position: relative;
   overflow: hidden;
 }
-
 button[onclick="register()"]::after {
   content: "";
   position: absolute;
@@ -181,25 +219,42 @@ button[onclick="register()"]::after {
   left: -80%;
   width: 45%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 250, 220, 0.85),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, rgba(255, 250, 220, .85), transparent);
   transform: skewX(-25deg);
   animation: magicLight 5s ease-in-out infinite;
   pointer-events: none;
 }
-
 @keyframes magicLight {
   0%, 20% { left: -80%; }
   65%, 100% { left: 150%; }
 }
 
+small {
+  color: #555555;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* 安心ポイントと3ステップ（水色・金・グリーン） */
+.anshin { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 18px; }
+.anshin .pt { background: var(--green-light); border: 2px solid var(--gold); border-radius: 16px; padding: 12px 4px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.anshin svg { width: 34px; height: 34px; fill: none; stroke: var(--green); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.anshin b { font-size: 20px; color: var(--green); line-height: 1.4; }
+.anshin span { font-size: 13px; line-height: 1.5; color: var(--blue); }
+.steps { list-style: none; padding: 0; margin: 0 0 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.steps li { background: #f5fbff; border: 1px solid var(--sky3); border-radius: 14px; padding: 10px 4px; text-align: center; font-size: 14px; line-height: 1.5; color: var(--blue); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.steps b { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+input, select, textarea { padding: 22px 18px; font-size: 22px; }
+button { padding: 24px 18px; font-size: 21px; }
+
+@media (max-width: 520px) {
+  body { padding-top: 84px; }
+  body::before, body::after { height: 96px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  h1::before,
-  h1::after,
+  body::before, body::after,
+  h1::before, h1::after,
   button[onclick="register()"]::after {
     animation: none;
   }
@@ -216,6 +271,18 @@ button[onclick="register()"]::after {
 お知らせ案内！</h2>
 
 
+
+<div class="anshin" aria-label="安心ポイント">
+  <div class="pt"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>登録なし</b><span>お名前・電話番号・<br>メール・LINE不要</span></div>
+  <div class="pt"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><b>無料</b><span>費用は<br>かかりません</span></div>
+  <div class="pt"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h12"/><path d="M12 8l4 4-4 4"/><path d="M20 5v14"/></svg><b>送信なし</b><span>内容は医院に<br>送られません</span></div>
+</div>
+
+<ol class="steps" aria-label="使い方は3つだけ">
+  <li><b>1</b><span>QRコードを<br>読み取る</span></li>
+  <li><b>2</b><span>日付と時間を<br>選ぶ</span></li>
+  <li><b>3</b><span>魔法ボタン→<br>「カレンダーに追加」</span></li>
+</ol>
 
 <div class="warning">
  
@@ -497,3 +564,4 @@ const title =
 </script>
 </body>
 </html>
+
