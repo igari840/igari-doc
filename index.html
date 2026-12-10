@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Igari DOC</title>
+<title>いがり歯科・矯正歯科クリニック｜いわき市植田東田</title>
+<meta name="description" content="いがり歯科・矯正歯科クリニック（福島県いわき市植田東田）。ご予約日・次回のご来院予定日を、前日16時にスマートフォンのカレンダー通知でお知らせする無料の案内ページです。個人情報の入力は不要です。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@ body {
   line-height: 1.8;
   color: var(--blue);
   background: linear-gradient(135deg, var(--sky), var(--sky2));
-  background-attachment: fixed;
+  background-attachment: scroll;
   overflow-x: hidden;
   position: relative;
 }
@@ -255,6 +255,21 @@ button { padding: 24px 18px; font-size: 21px; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* 医院情報 */
+.clinic-info {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--gold);
+  font-size: 13px;
+  line-height: 1.9;
+  color: #444;
+}
+.clinic-info dl { margin: 0; }
+.clinic-info dt { float: left; clear: left; width: 5.2em; color: var(--green); font-weight: bold; }
+.clinic-info dd { margin: 0 0 0 5.4em; }
+.fill { color: #b0261a; font-weight: bold; }
+
 @media (max-width: 420px) {
   body { padding-left: 8px; padding-right: 8px; }
   main { padding-left: 16px; padding-right: 16px; }
@@ -277,24 +292,24 @@ button { padding: 24px 18px; font-size: 21px; }
 <body>
 <main>
 
-<h1>未来の笑顔を探す夢と魔法の大冒険Igari DOC</h1>
+<h1>ご予約日を<br>カレンダーでお知らせ</h1>
 <h3>いがり歯科・矯正歯科クリニック</h3>
-<h2>予約日時・予定日を<br>
+<h2>ご予約日・次回のご来院予定日を<br>
 前日１６時（午後４時）に<br>
-お知らせ案内！</h2>
+カレンダー通知でお知らせします</h2>
 
 
 
-<div class="anshin" aria-label="安心ポイント">
-  <div class="pt"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>登録なし</b><span>お名前・電話番号・<br>メール・LINE不要</span></div>
-  <div class="pt"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><b>無料</b><span>費用は<br>かかりません</span></div>
-  <div class="pt"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h12"/><path d="M12 8l4 4-4 4"/><path d="M20 5v14"/></svg><b>送信なし</b><span>内容は医院に<br>送られません</span></div>
+<div class="anshin" aria-label="このページの特長">
+  <div class="pt"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>入力不要</b><span>氏名・電話・<br>メール・LINE</span></div>
+  <div class="pt"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><b>無料</b><span>ご利用無料<br>（通信料別）</span></div>
+  <div class="pt"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h12"/><path d="M12 8l4 4-4 4"/><path d="M20 5v14"/></svg><b>送信なし</b><span>医院には<br>送信されません</span></div>
 </div>
 
 <ol class="steps" aria-label="使い方は3つだけ">
-  <li><b>1</b><span>魔法の<br>QRコードを<br>読み取る</span></li>
+  <li><b>1</b><span>医院の<br>QRコードを<br>読み取る</span></li>
   <li><b>2</b><span>日付と時間を<br>選ぶ</span></li>
-  <li><b>3</b><span>魔法ボタン→<br>「カレンダーに追加」</span></li>
+  <li><b>3</b><span>「カレンダーに<br>追加」を押す</span></li>
 </ol>
 
 <div class="warning">
@@ -302,15 +317,16 @@ button { padding: 24px 18px; font-size: 21px; }
 
 <p style="color:#176653; font-weight:bold;">
   すでに当院のご予約日時や<br>
-  次回の来院予定日が<br>
+  次回のご来院予定日が<br>
   決まっている方へ<br><br>
-  個人情報登録不要！簡単登録！<br>
-  予約お忘れ防止で安心！
+  個人情報の入力は不要です<br>
+  3ステップで、予約忘れ防止に
 </p>
 
 <h2 style="color:#245680;">
-  ✨魔法のQRコードで<br>
-  未来の笑顔へ大冒険！✨
+  QRコードで、<br>
+  次のご来院日を<br>
+  カレンダーに登録
 </h2>
 
 <div style="text-align:center; margin:15px 0;">
@@ -326,47 +342,51 @@ button { padding: 24px 18px; font-size: 21px; }
   僕はスマイル ウイット船長！<br>
   次の来院日が決まっている<br>
   みんなに<br>
-  素敵な魔法をプレゼント！
+  カレンダー通知をお届けします！
 </p>
 
 <p style="color:#176653; font-weight:bold;">
-  予約日・予定日の前日午後4時に<br>
-  あなたのスマホへ<br>
-  お知らせするよ！
+  ご予約日の前日午後4時に<br>
+  スマホのカレンダーで<br>
+  お知らせします<br>
+  <span style="font-size:15px; font-weight:normal;">（通知の設定によります）</span>
 </p>
 
 <p style="color:#245680;">
   医院玄関内のA3版ポスターや<br>
   ホームページにある<br>
-  「魔法のQRコード」を<br>
+  QRコードを<br>
   スマホで読み取り、<br>
-  ボタンを押すだけ！
+  画面の案内に沿って<br>
+  操作するだけです。
 </p>
 
 <p style="color:#176653;">
   <span style="font-weight:bold;">
-    個人情報登録不要！
+    個人情報の入力は不要です
   </span><br>
   <span style="font-size:15px;">
-    （お名前・電話番号・メールアドレス・LINE：登録不要）
+    （氏名・電話番号・メールアドレス・LINE）
   </span><br>
   <span style="font-weight:bold; font-size:22px;">
-    もちろん無料
+    ご利用は無料
+  </span><br>
+  <span style="font-size:15px;">
+    （通信料はご負担ください）
   </span>
 </p>
 
 <p style="color:#245680;">
-  え！それでどうやって<br>
-  知らせるのって？
-</p>
-
-<p style="color:#245680; font-weight:bold;">
-  ✨ぜひ一度、ご体験下さい✨
+  ご不明な点は<br>
+  受付に<br>
+  お気軽にお尋ねください
 </p>
 
 <small>
-  ※このサービスは<br>
-  医院の予約を取るものではありません。
+  ※このページは<br>
+  医院の予約を取るものではありません。<br>
+  ご予約・変更・キャンセルは<br>
+  TEL 0246-62-7111 へお願いします。
 </small>
 
 </div>
@@ -385,66 +405,73 @@ button { padding: 24px 18px; font-size: 21px; }
 <label for="choice">③ メモ</label>
 <select id="choice"
  onchange="document.getElementById('memo').value=this.value">
-<option>歯科診療予約日</option>
-<option>検診等未定1か月前連絡日</option>
-<option>義歯新製予約日</option> 
-<option>ホワイトニング予約日</option>  
-<option>永久歯矯正予約日</option>
-<option>矯正口腔内写真送信日</option>
-<option>治療相談予定日等</option> 
+<option>歯科診療のご予約日</option>
+<option>検診等 未定の場合の連絡日</option>
+<option>義歯新製のご予約日</option> 
+<option>ホワイトニングのご予約日</option>  
+<option>矯正のご予約日</option>
+<option>矯正 口腔内写真のご予定日</option>
+<option>治療相談のご予定日</option> 
 <option value="">その他：自由記入・個人用は冒険者で</option>
 </select>
 
-<input id="memo" value="歯科診療予約日"
+<input id="memo" value="歯科診療のご予約日"
  aria-label="自由記入メモ"
  placeholder="自由に記入できます">
 
 <div class="notice">
-🔔 予約日・予定日の<br>
-  　前日16時（午後4時）<br>
-に携帯電話内にお知らせ案内
+🔔 ご予約日の<br>
+  　前日16時（午後4時）に<br>
+カレンダー通知でお知らせ<br>
+  <span style="font-size:13px; font-weight:normal;">（通知の設定によります）</span>
 </div>
 
 <button onclick="register()">
-未来の笑顔への第一歩は<br>
-✨この魔法ボタンを押して<br>
-予定の詳細、下までご確認<br>
-いよいよ、スマホに<br>
-魔法をかけてみよう！<br>
-
-
+画面の下までご確認のうえ<br>
+このボタンを押してください<br>
+（「カレンダーに追加」→「完了」）
 </button>
 
 <p><small>
-※ボタンを押して予定の詳細、メモの画面下までのご確認、画面下「カレンダーに追加」を押し「予定表」などから１つを選択して「完了」を押してください。<br>
-※この案内は予約日・予定日お忘れ防止用ですが、今まで通りカレンダー等への印は従来通り行ってください<br>
-※上の登録から医院への予約・変更・キャンセルはできません。内容は医院に送信されません。<br>
-※検診等、未定の場合の登録設定日は、１か月前ぐらいが宜しいかと思います。
-案内が来ましたら、当院 TEL：0246-62-7111 （通常電話通話料） 
-にご予約後、各診療予約確定日をご登録下さい。<br>
-※通知音は携帯電話の設定に従います。<br>
+※ボタンを押すと予定ファイルが作成されます。画面下「カレンダーに追加」を押し、「予定表」などから１つを選択して「完了」を押してください。<br>
+※この案内はご予約日・ご来院予定日のお忘れ防止用です。これまで通り、カレンダー等へのご記入もお願いします。<br>
+※このページから医院への予約・変更・キャンセルはできません。入力内容は医院に送信されません。<br>
+※「カレンダーに追加」すると、ご利用のカレンダーサービス（Googleカレンダー／iPhoneのカレンダーなど）に予定が保存されます。メモの内容もそのサービスに保存されます。<br>
+※検診等で日が未定の場合は、１か月前ぐらいを目安にご登録ください。案内が届きましたら、当院 TEL：0246-62-7111（通常電話通話料）にご予約のうえ、確定した日をご登録ください。<br>
+※通知音はスマートフォンの設定に従います。<br>
 ※予約変更時は古い予定を削除してください。<br>
+※ホワイトニング・矯正などの自費診療の内容・費用・リスクについては、受付へお問い合わせください。<br>
 
 </small></p>
 <div style="text-align:center; margin:20px 0 5px;">
   <img src="船長とWit.jpg"
-       alt="未来の笑顔を探す大冒険"
+       alt="スマイルウイット船長とWit"
        style="width:100%; height:auto; border-radius:15px; border:2px solid #D4B66E; box-sizing:border-box;">
 </div>
-  <p>
- <strong style="color: #176653;">
-✨あなたの毎日に、小さな魔法を✨
-
-ご自身のスマートフォンのカレンダー登録機能を利用した、来院日や大切な予定のお知らせサービスです。「カレンダーに追加」するだけで簡単に通知設定ができ、個人情報の登録も必要ありません。
-
-来院日だけでなく、個人予定にも使える「ホワイトきらきらランド冒険者」。
-
-日照時間も多く、風も穏やかで魅力の湘南、江の島周囲にそっくりな照島と海岸河口・クリスマスイルミネーション、ハープタワーで鐘を鳴らせる植田東田中央公園。東北の湘南・植田東田から、あなたの毎日が、元気と夢と笑顔にあふれますように！<br>
-
+  <h2 style="font-size:19px; margin-bottom:10px;">✨あなたの毎日に、小さな魔法を✨</h2>
+  <p style="font-size:15px; line-height:1.95; color:#333; text-align:left; margin:0 0 10px;">
+ご自身のスマートフォンのカレンダー登録機能を利用した、ご来院日や大切な予定のお知らせサービスです。「カレンダーに追加」するだけで通知の設定ができ、個人情報の入力も必要ありません。
+</p>
+  <p style="font-size:15px; line-height:1.95; color:#333; text-align:left; margin:0 0 10px;">
+ご来院日だけでなく、個人のご予定にも使える「ホワイトきらきらランド冒険者」。日照時間も多く、風も穏やかな東北の湘南・植田東田から、あなたの毎日が穏やかで健やかでありますように。
+</p>
+  <p style="font-size:15px; color:#176653; text-align:right; margin:0;">
 また、お会いしましょう。<br>
 スマイルウイット船長より ⚓
-</strong>
 </p>
+
+<div class="clinic-info">
+  <dl>
+    <dt>医院名</dt><dd>いがり歯科・矯正歯科クリニック</dd>
+    <dt>所在地</dt><dd>〒<span class="fill">【郵便番号】</span> 福島県いわき市植田東田<span class="fill">【番地・建物名】</span></dd>
+    <dt>電話</dt><dd>0246-62-7111</dd>
+    <dt>管理者</dt><dd><span class="fill">【院長（管理者）氏名】</span></dd>
+    <dt>診療科目</dt><dd><span class="fill">【標榜する診療科名】</span></dd>
+    <dt>診療日時</dt><dd><span class="fill">【診療日・診療時間を記入】</span></dd>
+    <dt>予約</dt><dd><span class="fill">【予約制／予約不要】</span></dd>
+  </dl>
+</div>
+
   <p style="text-align:right; font-size:12px;">
   2026年11月26日オリジナル開発<br>
   いわき市植田東田 IGARI DOC<br>
@@ -500,10 +527,10 @@ function register() {
  const memo = document.getElementById("memo").value.trim()
   || (document.getElementById("category").value === "adventure"
     ? "個人的な予定"
-    : "診療予約日");
+    : "診療のご予約日");
 
   if (!date || !time) {
-    alert("日付と時間をご入力してください。");
+    alert("日付と時間をご入力ください。");
     return;
   }
 
@@ -546,10 +573,10 @@ const title =
     "DESCRIPTION:"+escapeICS(
       memo+" "+date+" "+time+
     "\n画面下の「カレンダーに追加」を押し「予定表」などから１つを選択して「完了」を押してください。"+
-　　"\n予定日の前日16時（午後4時）にお知らせいたします。"+
-(category === "adventure"
-  ? "\n未来の笑顔への大冒険！"
-  : "\nこの登録は、予約日お知らせ用で、予約や予約変更するのもではありません。")
+    "\nご予約日の前日16時（午後4時）にお知らせします（通知の設定によります）。"+
+    (category === "adventure"
+      ? "\nよい一日を！"
+      : "\nこの登録はご予約日・ご来院予定日の事前案内用です。予約・変更・キャンセルは医院（0246-62-7111）へお電話ください。")
     ),
     "BEGIN:VALARM",
     "TRIGGER:-PT"+seconds+"S",
