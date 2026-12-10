@@ -119,20 +119,24 @@ h3 {
   border-bottom: 1px dashed var(--gold);
 }
 
-/* タイトルの金色の星 */
+/* タイトルの金色の星（常に金色に光り、3秒周期でまたたく） */
+h1 { position: relative; }
 h1::before,
 h1::after {
   content: "✦";
   display: inline-block;
-  color: var(--gold);
-  font-size: 18px;
-  margin: 0 6px;
+  color: #d9a93f;
+  font-size: 20px;
+  margin: 0 10px;
+  vertical-align: middle;
+  text-shadow: 0 0 6px rgba(255,215,0,.9), 0 0 14px rgba(255,235,150,.6);
   animation: magicStar 3s ease-in-out infinite;
 }
 h1::after { animation-delay: 1.5s; }
 @keyframes magicStar {
-  0%, 100% { opacity: .4; transform: scale(.85); }
-  50% { opacity: 1; transform: scale(1.15); text-shadow: 0 0 8px #ffd700; }
+  0%, 100% { opacity: .8; transform: scale(.92) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.3) rotate(20deg);
+         text-shadow: 0 0 12px #ffd700, 0 0 24px rgba(255,215,0,.8); }
 }
 
 .warning {
@@ -208,25 +212,39 @@ button {
   cursor: pointer;
   box-shadow: 0 8px 20px rgba(36, 86, 128, .15);
 }
+/* 押すボタン：5秒ごとに左から右へ金のカーテンが流れる */
 button[onclick="register()"] {
   position: relative;
   overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(135deg, #e8f6ff, #b8dff5 55%, #cfe9fa);
+  animation: rimGlow 5s ease-in-out infinite;
 }
 button[onclick="register()"]::after {
   content: "";
   position: absolute;
-  top: 0;
-  left: -80%;
-  width: 45%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 250, 220, .85), transparent);
-  transform: skewX(-25deg);
-  animation: magicLight 5s ease-in-out infinite;
+  top: -14%;
+  left: -70%;
+  width: 55%;
+  height: 128%;
+  z-index: 2;
+  background: linear-gradient(100deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,252,232,.55) 18%,
+    rgba(255,241,170,.98) 48%,
+    rgba(255,252,232,.55) 78%,
+    rgba(255,255,255,0) 100%);
+  transform: skewX(-20deg);
+  animation: magicLight 5s cubic-bezier(.4,0,.6,1) infinite;
   pointer-events: none;
 }
 @keyframes magicLight {
-  0%, 20% { left: -80%; }
-  65%, 100% { left: 150%; }
+  0%, 12%  { left: -70%; }
+  72%, 100% { left: 130%; }
+}
+@keyframes rimGlow {
+  0%, 100% { box-shadow: 0 8px 20px rgba(36,86,128,.15), 0 0 0 0 rgba(212,182,110,0); }
+  50%      { box-shadow: 0 8px 24px rgba(36,86,128,.18), 0 0 20px 3px rgba(212,182,110,.6); }
 }
 
 small {
@@ -258,16 +276,46 @@ button { padding: 24px 18px; font-size: 21px; }
 
 /* 医院情報 */
 .clinic-info {
-  margin-top: 26px;
-  padding-top: 16px;
-  border-top: 1px dashed var(--gold);
-  font-size: 13px;
-  line-height: 1.9;
-  color: #444;
+  margin-top: 30px;
+  padding: 20px 18px 18px;
+  background: linear-gradient(180deg, #f4fbff 0%, #ffffff 100%);
+  border: 1px solid var(--sky3);
+  border-top: 3px solid var(--gold);
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--blue);
+}
+.clinic-info h4 {
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(212,182,110,.65);
+  font-family: "Shippori Mincho", serif;
+  font-size: 15px;
+  letter-spacing: .1em;
+  color: var(--green);
+  text-align: center;
 }
 .clinic-info dl { margin: 0; }
-.clinic-info dt { float: left; clear: left; width: 5.2em; color: var(--green); font-weight: bold; }
-.clinic-info dd { margin: 0 0 0 5.4em; }
+.clinic-info dl > div {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 14px;
+  padding: 5px 0;
+  border-bottom: 1px dotted rgba(184,223,245,.7);
+}
+.clinic-info dl > div:last-child { border-bottom: none; padding-bottom: 0; }
+.clinic-info dt {
+  color: var(--green);
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.clinic-info dd { margin: 0; color: #2c3f4f; }
+.clinic-info .pending { color: #9aa7b1; }
+
 .fill { color: #b0261a; font-weight: bold; }
 
 @media (max-width: 420px) {
@@ -280,11 +328,19 @@ button { padding: 24px 18px; font-size: 21px; }
   body::before, body::after { height: 96px; }
 }
 
+/* 「視差効果を減らす」がオンでも、金の輝きは静止状態で残す */
 @media (prefers-reduced-motion: reduce) {
-  body::before, body::after,
-  h1::before, h1::after,
+  body::before, body::after { animation: none; }
+  h1::before, h1::after {
+    animation: none;
+    opacity: 1;
+    text-shadow: 0 0 8px #ffd700, 0 0 16px rgba(255,235,150,.7);
+  }
+  button[onclick="register()"] { animation: none; }
   button[onclick="register()"]::after {
     animation: none;
+    left: 15%;
+    opacity: .85;
   }
 }
 </style>
@@ -466,12 +522,11 @@ button { padding: 24px 18px; font-size: 21px; }
 <div class="clinic-info">
   <h4>医院情報</h4>
   <dl>
-    <dt>医院名</dt><dd>いがり歯科・矯正歯科クリニック</dd>
-    <dt>所在地</dt><dd>〒974-8212<br>福島県いわき市植田東田町2-18-2</dd>
-    <dt>電話</dt><dd>0246-62-7111</dd>
-    <dt>院長（管理者）</dt><dd>猪狩 光郎</dd>
-    <dt>診療科目</dt><dd>歯科・矯正歯科</dd>
-   
+    <div><dt>医院名</dt><dd>いがり歯科・矯正歯科クリニック</dd></div>
+    <div><dt>所在地</dt><dd>〒974-8212<br>福島県いわき市植田東田町2-18-2</dd></div>
+    <div><dt>電話</dt><dd>0246-62-7111</dd></div>
+    <div><dt>院長（管理者）</dt><dd>猪狩 光郎</dd></div>
+    <div><dt>診療科目</dt><dd>歯科・矯正歯科</dd></div>
   </dl>
 </div>
 
