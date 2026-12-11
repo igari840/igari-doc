@@ -230,7 +230,7 @@ button[onclick="register()"]:active {
   transform: translateY(1px) scale(.995);
 }
 
-/* 金のカーテン：5秒ごとに1本の帯が左から右へ流れる */
+/* 金のカーテン＋馬：5秒ごとに帯が流れ、馬がその波に乗って駆け抜ける */
 button[onclick="register()"]::before {
   content: "";
   position: absolute;
@@ -249,16 +249,47 @@ button[onclick="register()"]::before {
     rgba(255,246,200,0)   100%);
   transform: skewX(-18deg);
   pointer-events: none;
-  animation: curtainFlow 5s linear infinite;
+  animation: curtainFlow 7s linear infinite;   /* ゆっくりめ（7秒） */
 }
 @keyframes curtainFlow {
   0%   { left: -45%; }
   100% { left: 105%; }
 }
+/* 駆け抜ける馬（金の帯と同じ5秒で左→右） */
+button[onclick="register()"] .horse {
+  position: absolute;
+  top: 50%;
+  left: -14%;
+  font-size: 22px;
+  line-height: 1;
+  z-index: -1;                     /* 金の帯の上・文字の下：文字を隠さない */
+  transform: translateY(-50%) scaleX(-1);  /* 絵文字が左向きのため左右反転して右向きに */
+  filter: drop-shadow(0 2px 4px rgba(180,140,40,.45));
+  pointer-events: none;
+  animation: horseDash 7s linear infinite,   /* 金の帯と同じ7秒で駆け抜ける */
+             gallopBob .8s ease-in-out infinite;  /* 足のリズム（ストライド） */
+}
+@keyframes horseDash {
+  0%   { left: -14%; }
+  100% { left: 106%; }
+}
+/* 駆け足のリズム：前足が浮く→着地で縮む→後ろ足で蹋る */
+@keyframes gallopBob {
+  0%   { transform: translateY(-50%) scaleX(-1) scaleY(1)    rotate(0deg); }
+  25%  { transform: translateY(-64%) scaleX(-1) scaleY(1.05) rotate(5deg); }
+  50%  { transform: translateY(-50%) scaleX(-1) scaleY(.95)  rotate(0deg); }
+  75%  { transform: translateY(-58%) scaleX(-1) scaleY(1.02) rotate(-4deg); }
+  100% { transform: translateY(-50%) scaleX(-1) scaleY(1)    rotate(0deg); }
+}
+/* 2頭目：少し遅れて追いかける（リズムもずれて群れらしく） */
+button[onclick="register()"] .horse.h2 {
+  animation-delay: -3.5s;   /* 7秒の半分（半周分）遅れて走る＝ボタンの反対側にいる */
+  font-size: 19px;
+  filter: brightness(0) invert(1) drop-shadow(0 1px 3px rgba(150,110,30,.65));  /* 純白のシルエットに */
+}
 @keyframes rimGlow {
   0%, 100% { box-shadow: 0 8px 20px rgba(36,86,128,.15), 0 0 0 0 rgba(212,182,110,0); }
   50%      { box-shadow: 0 8px 24px rgba(36,86,128,.18), 0 0 20px 3px rgba(212,182,110,.6); }
-}
 }
 
 small {
@@ -351,11 +382,46 @@ button { padding: 24px 18px; font-size: 21px; }
     text-shadow: 0 0 8px #ffd700, 0 0 16px rgba(255,235,150,.7);
   }
   button[onclick="register()"] { animation: none; }
-  button[onclick="register()"]::before {
-    animation: none;
-    left: 22%;
-    opacity: .9;
-  }
+  button[onclick="register()"]::before { animation: none; left: 22%; opacity: .9; }
+  button[onclick="register()"] .horse { animation: none; left: 6%; }
+  .merry-wrap .lights i { animation: none; opacity: 1; }
+}
+/* ── 屋根つきメリーゴーランド（例1：赤白ストライプ屋根） ── */
+.merry-wrap { position: relative; display: block; padding-top: 36px; }  /* block化：width:100%のボタンと屋根の基準幅を一致させ、ずれを解消 */
+.merry-wrap .roof {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 118%; height: 40px; z-index: 2;
+  clip-path: polygon(11% 0, 89% 0, 100% 100%, 0 100%);
+  background: repeating-linear-gradient(90deg, #d9534f 0 16px, #fff 16px 32px);
+}
+.merry-wrap .finial {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  width: 14px; height: 14px; border-radius: 50%; z-index: 3;
+  background: radial-gradient(circle at 35% 30%, #fff8dc, #e6c76a 60%, #b8954a);
+  box-shadow: 0 0 8px rgba(230,199,106,.9);
+}
+.merry-wrap .lights {
+  position: absolute; top: 30px; left: 50%; transform: translateX(-50%);
+  width: 116%; height: 12px; z-index: 2;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 8px; box-sizing: border-box;
+}
+.merry-wrap .lights i {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffbe6, #e6c76a 70%, #c9a34e);
+  box-shadow: 0 0 6px rgba(230,199,106,.85);
+  animation: bulbChase 1.2s linear infinite;
+}
+.merry-wrap .lights i:nth-child(2) { animation-delay: .15s; }
+.merry-wrap .lights i:nth-child(3) { animation-delay: .3s; }
+.merry-wrap .lights i:nth-child(4) { animation-delay: .45s; }
+.merry-wrap .lights i:nth-child(5) { animation-delay: .6s; }
+.merry-wrap .lights i:nth-child(6) { animation-delay: .75s; }
+.merry-wrap .lights i:nth-child(7) { animation-delay: .9s; }
+.merry-wrap .lights i:nth-child(8) { animation-delay: 1.05s; }
+@keyframes bulbChase {
+  0%, 100% { opacity: .35; transform: scale(.85); }
+  50%      { opacity: 1;   transform: scale(1.15); }
 }
 </style>
 </head>
@@ -499,13 +565,18 @@ button { padding: 24px 18px; font-size: 21px; }
   <span style="font-size:13px; font-weight:normal;">（通知の設定によります）</span>
 </div>
 
-<button onclick="register()">
+<div class="merry-wrap">
+  <div class="finial" aria-hidden="true"></div>
+  <div class="roof" aria-hidden="true"></div>
+  <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <button onclick="register()"><span class="horse" aria-hidden="true">🐎</span><span class="horse h2" aria-hidden="true">🐎</span>
 　 画面の下までご確認のうえ<br>
  　待合室かホームページの<br>
   QRコードを読んでから<br>
 　このボタンを押して<br>
 下「カレンダーに追加」→「完了」
-</button>
+  </button>
+</div>
 
 <p><small>
 ※ボタンを押すと予定ファイルが作成されます。画面下「カレンダーに追加」を押し、「予定表」などから１つを選択して「完了」を押してください。<br>
@@ -675,5 +746,7 @@ const title =
 </script>
 </body>
 </html>
+
+
 
 
